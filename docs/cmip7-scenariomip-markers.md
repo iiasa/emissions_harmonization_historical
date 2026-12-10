@@ -6,30 +6,14 @@ what each of them generates and the order in which to run them.
 
 ## Setup
 
-1. Clone the repository and install [git lfs](https://git-lfs.com/) and [pixi](https://pixi.sh/latest).
-1. Create the environment and fetch the large files tracked with git lfs:
+Install the environment and log in to the scenario explorer as described in the main [README](../README.md)
+(sections "Installation" and "Running a new set of scenarios"). In addition:
 
-   ```sh
-   git lfs install
-   git lfs pull
-   pixi install
-   ```
-
-   (`make virtual-environment` does the same, plus `pre-commit install`.)
-1. Log in to the IIASA scenario explorer, needed by `5090` to download the scenarios:
-
-   ```sh
-   pixi run ixmp4 login <your-username>
-   ```
-
-1. Create a Zenodo token, needed by `5089` to download the published history and infilling database:
+1. The ixmp4 account used by `5090` needs access to the `ssp_submission` database.
+1. `5089` needs a Zenodo token to download the published history and infilling database:
    copy `.env.sample` to `.env` and paste the token into `ZENODO_TOKEN`
    (the deposit permissions listed in `.env.sample` are only needed for uploading).
-1. The notebooks are run with `pixi run python scripts/drive-500x-series.py`.
-   Every block in that script is switched off by default (`notebook_prefixes = []` after each block):
-   comment out that line for the steps you want to run, and set the IAMs in `iams`.
-   To run a single notebook instead, start `pixi run jupyter lab`, open the notebook's `.py` file in `notebooks/`
-   (jupytext opens it as a notebook), set the values in the `parameters` cell (e.g. `model = "MESSAGE"`) and run all cells.
+1. Only if you rebuild the history: run `git lfs pull` to fetch `data/raw/gfed4/iso_mask.nc`, needed by `5006`.
 
 ## A. History creation
 

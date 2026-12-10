@@ -65,6 +65,9 @@ pixi run jupyter lab
 
 ## The 500x series
 
+For a step-by-step guide to reproducing the CMIP7 ScenarioMIP marker scenarios,
+see [docs/cmip7-scenariomip-markers.md](docs/cmip7-scenariomip-markers.md).
+
 Instructions for many of the notebooks are below.
 The notebooks that start with `500*`
 form a complete set for processing all data.
