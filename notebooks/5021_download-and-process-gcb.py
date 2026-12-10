@@ -81,7 +81,8 @@ def read_lu_sheet(filepath: Path, sheet_name: str, raw_units: str) -> pd.DataFra
 
 # %%
 downloaded_files = pooch.retrieve(
-    url=f"https://globalcarbonbudgetdata.org/downloads/jGJH0-data/{lulucf_filename}",
+    # Original GCB link is dead (404); Wayback Machine copy of the same file (hash checked below)
+    url=f"https://web.archive.org/web/20250521164517id_/https://globalcarbonbudgetdata.org/downloads/jGJH0-data/{lulucf_filename}",
     fname=lulucf_filename,
     path=GCB_RAW_PATH,
     known_hash="e22321b7457823650357ec19b25f570adf15646e5e1944a5b14f893bcc9e1874",
